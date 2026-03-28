@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bay Front on The Water | A Public Proposal for Biscayne Bay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --bone: #EDE8DC;
+  --sand: #D9D0BC;
+  --coral: #C4674A;
+  --coral-light: #D4876E;
+  --teal: #4A7B7C;
+  --teal-light: #6A9B9C;
+  --gold: #C9993A;
+  --gold-soft: #DDB060;
+  --ink: #1A1714;
+  --ink-soft: #2E2A24;
+  --rule: #C0B8A8;
+  --park-black: #111111;
+  --park-dark: #1C1C1C;
+  --park-green: #3A7D44;
+  --park-green-light: #4A9D54;
+  --park-white: #F8F6F2;
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.serif { font-family: 'Playfair Display', serif; }
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.05; }
+
+.label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+}
+
+a { color: inherit; text-decoration: none; transition: color 0.2s, opacity 0.2s; }
+a:hover { opacity: 0.75; }
+
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--park-black);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 60px;
+  transition: box-shadow 0.3s;
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem; font-weight: 700;
+  letter-spacing: 0.04em; color: var(--park-white); text-decoration: none;
+}
+.nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.7rem; font-weight: 400; letter-spacing: 0.15em;
+  text-transform: uppercase; color: rgba(248,246,242,0.6);
+  text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--park-white); opacity: 1; }
+.nav-cta {
+  background: var(--park-green) !important; color: var(--park-white) !important;
+  padding: 0.5rem 1.25rem; font-size: 0.65rem !important;
+  letter-spacing: 0.18em !important; transition: background 0.25s !important;
+}
+.nav-cta:hover { background: var(--coral) !important; opacity: 1 !important; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh; padding-top: 60px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: var(--park-black); color: var(--park-white);
+}
+.hero-left {
+  padding: 6rem 4rem 4rem 3rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.hero-issue { margin-bottom: 3rem; }
+.hero-headline {
+  font-size: clamp(3.5rem, 6vw, 5.5rem); font-weight: 900;
+  line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 2rem;
+}
+.hero-headline em { font-style: italic; color: var(--park-green-light); }
+.hero-subhead {
+  font-size: 1rem; font-weight: 300; color: rgba(248,246,242,0.65);
+  max-width: 38ch; line-height: 1.7; margin-bottom: 3rem;
+}
+.hero-cta-btn {
+  display: inline-block; background: var(--park-green); color: var(--park-white);
+  padding: 0.9rem 2rem; font-size: 0.65rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none;
+  transition: background 0.2s; align-self: flex-start;
+}
+.hero-cta-btn:hover { background: var(--coral); opacity: 1; }
+
+.hero-info {
+  margin-top: auto; padding-top: 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex; gap: 3rem;
+}
+.hero-info-block .label { color: var(--park-green-light); display: block; margin-bottom: 0.4rem; }
+.hero-info-block p {
+  font-size: 0.85rem; font-weight: 300;
+  color: rgba(248,246,242,0.5); line-height: 1.6;
+}
+.hero-info-block .arrow-time { font-weight: 500; color: rgba(248,246,242,0.8); }
+
+.hero-right {
+  background: var(--teal); position: relative;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 4rem; overflow: hidden;
+}
+.hero-svg-wrap {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -60%); width: 70%; opacity: 0.9;
+}
+.hero-pull-quote {
+  position: relative; border-left: 3px solid var(--gold);
+  padding-left: 2rem; max-width: 400px; z-index: 2;
+}
+.hero-pull-quote h3 {
+  font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400;
+  font-size: 2.2rem; color: var(--bone); line-height: 1.2; margin-bottom: 0.75rem;
+}
+.hero-pull-quote cite {
+  font-family: 'DM Sans', sans-serif; font-size: 0.62rem;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--teal-light); font-style: normal;
+}
+
+/* ── VISION ── */
+#vision { padding: 7rem 3rem; max-width: 1200px; margin: 0 auto; }
+.vision-header { display: flex; align-items: flex-start; gap: 3rem; margin-bottom: 4rem; }
+.vision-number {
+  font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900;
+  color: var(--sand); line-height: 1; flex-shrink: 0;
+}
+.vision-title { font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 700; line-height: 1.05; }
+.vision-title em { font-style: italic; color: var(--coral); }
+.vision-columns {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; padding-top: 3rem; border-top: 1px solid var(--rule);
+}
+.vision-col p {
+  font-size: 1rem; font-weight: 300; line-height: 1.8;
+  color: var(--ink-soft); margin-bottom: 1.5rem;
+}
+.vision-col p:last-child { margin-bottom: 0; }
+.vision-aside {
+  background: var(--park-black); color: var(--cream); padding: 2.5rem; margin-top: 2rem;
+}
+.vision-aside .label { color: var(--park-green-light); margin-bottom: 1rem; display: block; }
+.vision-aside p {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1.1rem; line-height: 1.5; color: var(--cream);
+}
+
+/* ── FEATURES ── */
+#features { background: var(--park-dark); color: var(--cream); padding: 7rem 3rem; }
+.features-inner { max-width: 1200px; margin: 0 auto; }
+.features-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 4rem; padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.features-header h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--cream); }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.feature-item {
+  padding: 2.5rem 2rem; border: 1px solid rgba(255,255,255,0.07);
+  cursor: default; transition: background 0.2s;
+}
+.feature-item:hover { background: rgba(255,255,255,0.03); }
+.feature-num {
+  font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900;
+  color: rgba(255,255,255,0.07); line-height: 1; margin-bottom: 1rem;
+}
+.feature-icon { margin-bottom: 1rem; width: 40px; height: 40px; }
+.feature-title {
+  font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700;
+  color: var(--cream); margin-bottom: 0.75rem; line-height: 1.2;
+}
+.feature-desc {
+  font-size: 0.85rem; font-weight: 300;
+  color: rgba(235,228,215,0.55); line-height: 1.7;
+}
+.feature-arrow {
+  display: inline-block; margin-top: 1rem;
+  font-size: 0.65rem; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--park-green-light); transition: color 0.2s;
+}
+.feature-arrow:hover { color: var(--gold); opacity: 1; }
+
+/* ── MOOD PANELS ── */
+#mood { overflow: hidden; }
+.mood-header { text-align: center; padding: 6rem 2rem 4rem; }
+.mood-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 4.5vw, 4rem);
+  font-weight: 900; font-style: italic;
+  line-height: 1.05; margin-top: 1.25rem;
+}
+.mood-container { display: flex; height: 600px; }
+.mood-panel {
+  padding: 3rem; display: flex; flex-direction: column;
+  justify-content: flex-end; position: relative; overflow: hidden;
+  transition: flex 0.5s cubic-bezier(.25,.46,.45,.94);
+}
+.mood-panel:nth-child(1) { flex: 1.2; background: var(--coral); }
+.mood-panel:nth-child(2) { flex: 0.8; background: var(--teal); }
+.mood-panel:nth-child(3) { flex: 1.1; background: var(--gold); }
+.mood-panel:nth-child(4) { flex: 0.9; background: var(--park-black); color: var(--bone); }
+.mood-panel .mood-num {
+  font-family: 'DM Sans', sans-serif; font-size: 0.65rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;
+}
+.mood-panel h4 {
+  font-family: 'Playfair Display', serif; font-size: 1.8rem;
+  font-style: italic; font-weight: 400; line-height: 1.2;
+}
+.mood-panel:nth-child(1) .mood-num { color: var(--ink); }
+.mood-panel:nth-child(1) h4 { color: var(--cream); }
+.mood-panel:nth-child(2) .mood-num { color: var(--bone); }
+.mood-panel:nth-child(2) h4 { color: var(--bone); }
+.mood-panel:nth-child(3) .mood-num { color: var(--ink); }
+.mood-panel:nth-child(3) h4 { color: var(--ink); }
+.mood-panel:nth-child(4) .mood-num { color: var(--gold); }
+.mood-panel:nth-child(4) h4 { color: var(--bone); }
+
+/* ── VISIT INFO STRIP ── */
+#visit-info {
+  background: var(--park-black); color: var(--park-white);
+  padding: 4rem 3rem;
+  border-top: 3px solid var(--park-green);
+}
+.visit-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 3rem;
+  align-items: start;
+}
+.visit-badge {
+  background: var(--park-green); color: var(--park-white);
+  padding: 1rem 1.5rem; text-align: center;
+}
+.visit-badge .label { color: var(--park-white); display: block; margin-bottom: 0.3rem; }
+.visit-badge .serif { font-size: 1.6rem; font-weight: 700; }
+.visit-block .label { color: var(--park-green-light); display: block; margin-bottom: 0.6rem; }
+.visit-block p {
+  font-size: 0.9rem; font-weight: 300;
+  color: rgba(248,246,242,0.6); line-height: 1.7;
+}
+.visit-block .arrow-detail { font-weight: 500; color: rgba(248,246,242,0.85); }
+
+/* ── PLEDGE (clean, minimal) ── */
+#pledge {
+  padding: 8rem 3rem 10rem;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.pledge-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 5vw, 4rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+.pledge-subtitle {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  max-width: 480px;
+  margin: 0 auto 3rem;
+}
+
+.pledge-counter {
+  margin-bottom: 3rem;
+}
+
+.counter-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: var(--coral);
+  line-height: 1;
+  display: block;
+}
+
+.counter-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 0.5rem;
+}
+
+.pledge-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.pledge-form input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.9rem 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.pledge-form input:focus {
+  border-color: var(--park-green);
+}
+
+.pledge-form input::placeholder {
+  color: var(--sand);
+}
+
+.pledge-submit {
+  grid-column: 1 / -1;
+  margin-top: 1.5rem;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  padding: 1rem 2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.pledge-submit:hover {
+  background: var(--park-green);
+}
+
+.pledge-success {
+  display: none;
+  padding: 2rem 0;
+}
+
+.pledge-success p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--teal);
+  margin-bottom: 0.75rem;
+}
+
+.pledge-success .label {
+  color: var(--ink-soft);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--park-black); color: var(--park-white); padding: 4rem 3rem;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: start;
+  gap: 2rem; border-top: 3px solid var(--park-green);
+}
+.footer-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+.footer-tagline { font-size: 0.75rem; font-weight: 300; color: rgba(248,246,242,0.4); margin-top: 0.4rem; }
+.footer-hours {
+  margin-top: 1.25rem; font-size: 0.8rem; font-weight: 300;
+  color: rgba(248,246,242,0.5); line-height: 1.7;
+}
+.footer-hours strong { font-weight: 500; color: rgba(248,246,242,0.7); }
+.footer-nav { display: flex; gap: 2rem; list-style: none; }
+.footer-nav a {
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(248,246,242,0.5); text-decoration: none; transition: color 0.2s;
+}
+.footer-nav a:hover { color: var(--park-green-light); opacity: 1; }
+.footer-right { text-align: right; }
+.footer-right p {
+  font-size: 0.7rem; color: rgba(248,246,242,0.3); letter-spacing: 0.05em; line-height: 1.6;
+}
+.footer-contact {
+  margin-top: 1rem; font-size: 0.75rem; color: rgba(248,246,242,0.45);
+}
+.footer-contact a { color: var(--park-green-light); }
+.footer-contact a:hover { opacity: 1; color: var(--park-white); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { gap: 1.5rem; }
+  #hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 4rem 1.5rem 3rem; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .hero-right { min-height: 420px; }
+  .hero-info { flex-direction: column; gap: 1.5rem; }
+  .vision-header { flex-direction: column; gap: 1rem; }
+  .vision-columns { grid-template-columns: 1fr; gap: 2rem; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .mood-container { flex-direction: column; height: auto; }
+  .mood-panel { height: 280px; flex: none !important; }
+  .visit-inner { grid-template-columns: 1fr 1fr; }
+  .pledge-form { grid-template-columns: 1fr; }
+  footer { grid-template-columns: 1fr; text-align: center; }
+  .footer-nav { justify-content: center; }
+  .footer-right { text-align: center; }
+}
+@media (max-width: 600px) {
+  .features-grid { grid-template-columns: 1fr; }
+  #vision, #features { padding: 4rem 1.5rem; }
+  #pledge { padding: 5rem 1.5rem 6rem; }
+  .mood-header { padding: 3rem 1.5rem 2rem; }
+  .hero-pull-quote h3 { font-size: 1.6rem; }
+  .visit-inner { grid-template-columns: 1fr; }
+  .pledge-title { font-size: 2.4rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Bay Front on The Water</a>
+  <ul class="nav-links">
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#features">The Barge</a></li>
+    <li><a href="#pledge" class="nav-cta">Pledge Support</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div>
+      <div class="hero-issue reveal">
+        <span class="label" style="color:var(--park-green-light)">A Public Proposal for Biscayne Bay, Miami</span>
+      </div>
+      <h1 class="hero-headline reveal">The Bay<br>Has Been<br><em>Waiting.</em></h1>
+      <p class="hero-subhead reveal">A series of connected floating barges anchored in Biscayne Bay. Free to enter. Local in every way. A genuine third place, returned to the people of downtown Miami.</p>
+      <a href="#pledge" class="hero-cta-btn reveal">Add Your Name →</a>
+    </div>
+    <div class="hero-info reveal">
+      <div class="hero-info-block">
+        <span class="label" style="color:var(--park-green-light)">Open Daily</span>
+        <p><span class="arrow-time">7:00 AM → 11:00 PM</span></p>
+      </div>
+      <div class="hero-info-block">
+        <span class="label" style="color:var(--park-green-light)">Location</span>
+        <p>Biscayne Bay<br>Downtown Miami, FL 33132</p>
+      </div>
+      <div class="hero-info-block">
+        <span class="label" style="color:var(--park-green-light)">Status</span>
+        <p>Proposal before the DDA<br><span class="arrow-time">Pending Approval</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-svg-wrap">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="150" r="100" stroke="var(--gold)" stroke-width="0.5" fill="none" opacity="0.4"/>
+        <circle cx="200" cy="150" r="65" stroke="var(--gold)" stroke-width="0.3" fill="none" opacity="0.2"/>
+        <path d="M30 220 Q 120 195 200 220 T 370 220" stroke="var(--bone)" stroke-width="1.5" fill="none" opacity="0.7"/>
+        <path d="M30 235 Q 120 210 200 235 T 370 235" stroke="var(--bone)" stroke-width="0.8" fill="none" opacity="0.35"/>
+        <rect x="130" y="165" width="140" height="35" stroke="var(--bone)" stroke-width="0.5" fill="none" opacity="0.6"/>
+        <g stroke="var(--bone)" stroke-width="0.25" opacity="0.2">
+          <line x1="145" y1="165" x2="145" y2="200"/><line x1="160" y1="165" x2="160" y2="200"/>
+          <line x1="175" y1="165" x2="175" y2="200"/><line x1="190" y1="165" x2="190" y2="200"/>
+          <line x1="205" y1="165" x2="205" y2="200"/><line x1="220" y1="165" x2="220" y2="200"/>
+          <line x1="235" y1="165" x2="235" y2="200"/><line x1="250" y1="165" x2="250" y2="200"/>
+        </g>
+        <rect x="280" y="178" width="60" height="22" stroke="var(--bone)" stroke-width="0.4" fill="none" opacity="0.35"/>
+        <line x1="200" y1="165" x2="200" y2="100" stroke="var(--bone)" stroke-width="0.7" opacity="0.8"/>
+        <path d="M200 100 L232 116 L200 132 Z" fill="var(--coral)" opacity="0.8" stroke="none"/>
+        <circle cx="310" cy="90" r="22" stroke="var(--gold)" stroke-width="0.5" fill="none" opacity="0.3"/>
+        <circle cx="310" cy="90" r="12" fill="var(--gold-soft)" opacity="0.15"/>
+      </svg>
+    </div>
+    <div class="hero-pull-quote reveal">
+      <h3>"A space that moves with the tide."</h3>
+      <cite>Bay Front on The Water Proposal, 2025</cite>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="vision-header reveal">
+    <div class="vision-number">01</div>
+    <div>
+      <div class="label" style="color:var(--coral);margin-bottom:0.75rem;">The Vision</div>
+      <h2 class="vision-title">Miami Has the<br>Water. We Need<br>the <em>Third Place.</em></h2>
+    </div>
+  </div>
+  <div class="vision-columns">
+    <div class="vision-col reveal">
+      <p>Ray Oldenburg called it the third place. Not home. Not work. The café, the square, the covered market: the place where a city breathes together. Miami, for all its beauty, has never quite built one.</p>
+      <p>Bay Front on The Water changes that. A series of connected floating barges, anchored in Biscayne Bay off downtown, open to anyone with the will to walk across the gangplank. No cover charge. No minimum. No reservation required.</p>
+      <p>Local vendors serving food, drink, and produce operate alongside open-air stages, hammock fields, and Adirondack chair lawns arranged under custom shade sails. The decks connect, so you wander. The water surrounds, so the city recedes.</p>
+    </div>
+    <div class="vision-col reveal">
+      <p>This is not a development project. It carries no hotel floors, no condominiums, no retail tonnage. It is a public amenity, modeled on the great floating parks of Hamburg and Copenhagen, adapted for Miami's subtropical light and year-round outdoor life.</p>
+      <p>The proposal is before the Miami Downtown Development Authority for seed funding and site approval. The barges would be anchored under long-term lease from the Port of Miami, with operating costs covered by vendor revenue and modest event partnerships.</p>
+      <div class="vision-aside">
+        <span class="label" style="color:var(--park-green-light)">Why the DDA?</span>
+        <p>The Downtown Development Authority funds public realm improvements within Miami's urban core. Bay Front on The Water qualifies as infrastructure for human gathering: the most essential kind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-inner">
+    <div class="features-header reveal">
+      <div>
+        <div class="label" style="color:var(--park-green-light);margin-bottom:0.75rem;">02 / What's On Board</div>
+        <h2>Six Reasons<br>to Come Back.</h2>
+      </div>
+      <span class="label" style="color:rgba(235,228,215,0.25);">Bay Front on The Water</span>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item reveal">
+        <div class="feature-num">01</div>
+        <svg class="feature-icon" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="12" stroke="#4A9D54" stroke-width="1.5" fill="none"/><line x1="20" y1="8" x2="20" y2="32" stroke="#4A9D54" stroke-width="1.5"/><line x1="8" y1="20" x2="32" y2="20" stroke="#4A9D54" stroke-width="1.5"/><circle cx="20" cy="20" r="4" fill="#4A9D54" opacity="0.4"/></svg>
+        <div class="feature-title">Local Food &amp; Drink</div>
+        <p class="feature-desc">Miami-rooted vendors only. Rotating stalls, no chains, no franchises. The food is as local as the water.</p>
+        <a href="#" class="feature-arrow">Learn More →</a>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-num">02</div>
+        <svg class="feature-icon" viewBox="0 0 40 40" fill="none"><path d="M8 28 Q20 16 32 28" stroke="#4A9D54" stroke-width="1.5" fill="none"/><line x1="8" y1="28" x2="8" y2="18" stroke="#4A9D54" stroke-width="1.5"/><line x1="32" y1="28" x2="32" y2="18" stroke="#4A9D54" stroke-width="1.5"/><circle cx="20" cy="12" r="3" fill="#4A9D54" opacity="0.5"/></svg>
+        <div class="feature-title">Live Music Stages</div>
+        <p class="feature-desc">Two open-air stages with programming from local curators: jazz, Afrobeat, electronic, classical. Always free, always unannounced.</p>
+        <a href="#" class="feature-arrow">Learn More →</a>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-num">03</div>
+        <svg class="feature-icon" viewBox="0 0 40 40" fill="none"><path d="M8 18 Q20 28 32 18" stroke="#4A9D54" stroke-width="1.5" fill="none"/><line x1="8" y1="14" x2="8" y2="18" stroke="#4A9D54" stroke-width="1.5"/><line x1="32" y1="14" x2="32" y2="18" stroke="#4A9D54" stroke-width="1.5"/><circle cx="8" cy="14" r="2" fill="#4A9D54" opacity="0.6"/><circle cx="32" cy="14" r="2" fill="#4A9D54" opacity="0.6"/></svg>
+        <div class="feature-title">Hammock &amp; Lounge Fields</div>
+        <p class="feature-desc">Hammocks strung between posts, Adirondack chairs arranged under shade sails. Designed for doing nothing particularly well.</p>
+        <a href="#" class="feature-arrow">Learn More →</a>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-num">04</div>
+        <svg class="feature-icon" viewBox="0 0 40 40" fill="none"><rect x="6" y="18" width="12" height="8" rx="1" stroke="#4A9D54" stroke-width="1.5" fill="none"/><rect x="22" y="18" width="12" height="8" rx="1" stroke="#4A9D54" stroke-width="1.5" fill="none"/><line x1="18" y1="22" x2="22" y2="22" stroke="#4A9D54" stroke-width="1.5"/><line x1="6" y1="26" x2="34" y2="26" stroke="#4A9D54" stroke-width="0.75" stroke-dasharray="2,2"/></svg>
+        <div class="feature-title">Connected Deck System</div>
+        <p class="feature-desc">Three barges linked by gangplanks. The layout encourages wandering. No dead ends, no fixed destination. Just the bay on all sides.</p>
+        <a href="#" class="feature-arrow">Learn More →</a>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-num">05</div>
+        <svg class="feature-icon" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="#4A9D54" stroke-width="1.5" fill="none"/><circle cx="20" cy="20" r="7" stroke="#4A9D54" stroke-width="1" fill="none"/><circle cx="20" cy="20" r="2" fill="#4A9D54" opacity="0.6"/></svg>
+        <div class="feature-title">Community Events</div>
+        <p class="feature-desc">Rotating programming: sunset yoga, open mics, civic talks, pop-up markets. Curated by Miami organizations, not outside promoters.</p>
+        <a href="#" class="feature-arrow">Full Calendar →</a>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-num">06</div>
+        <svg class="feature-icon" viewBox="0 0 40 40" fill="none"><path d="M8 32 L8 16 L20 8 L32 16 L32 32" stroke="#4A9D54" stroke-width="1.5" fill="none"/><line x1="8" y1="32" x2="32" y2="32" stroke="#4A9D54" stroke-width="1.5"/><line x1="20" y1="8" x2="20" y2="20" stroke="#4A9D54" stroke-width="1" stroke-dasharray="2,2"/><circle cx="20" cy="8" r="2" fill="#4A9D54" opacity="0.5"/></svg>
+        <div class="feature-title">Permanently Free Access</div>
+        <p class="feature-desc">No ticket, no membership, no app required. A public amenity in the literal sense: for every resident, every visitor, every afternoon.</p>
+        <a href="#" class="feature-arrow">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOOD -->
+<section id="mood">
+  <div class="mood-header reveal">
+    <span class="label" style="color:var(--coral)">03 / Moments on the Bay</span>
+    <h2>Shifting Tides.</h2>
+  </div>
+  <div class="mood-container">
+    <div class="mood-panel"><span class="mood-num">01</span><h4>Sunset over the horizon.</h4></div>
+    <div class="mood-panel"><span class="mood-num">02</span><h4>Native Flora.</h4></div>
+    <div class="mood-panel"><span class="mood-num">03</span><h4>The Golden Hour.</h4></div>
+    <div class="mood-panel"><span class="mood-num">04</span><h4>Midnight Reflections.</h4></div>
+  </div>
+</section>
+
+<!-- VISIT INFO STRIP -->
+<section id="visit-info">
+  <div class="visit-inner">
+    <div class="visit-badge">
+      <span class="label">Proposed</span>
+      <div class="serif">Open Daily</div>
+    </div>
+    <div class="visit-block">
+      <span class="label" style="color:var(--park-green-light)">Hours</span>
+      <p><span class="arrow-detail">7:00 AM → 11:00 PM</span><br>Year-round, weather permitting</p>
+    </div>
+    <div class="visit-block">
+      <span class="label" style="color:var(--park-green-light)">Location</span>
+      <p><span class="arrow-detail">Biscayne Bay, Downtown</span><br>301 Biscayne Blvd, Miami, FL 33132</p>
+    </div>
+    <div class="visit-block">
+      <span class="label" style="color:var(--park-green-light)">Access</span>
+      <p><span class="arrow-detail">Free Entry</span><br>By foot, bike, or kayak. No reservation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLEDGE -->
+<section id="pledge">
+  <div class="reveal">
+    <h2 class="pledge-title">Add Your Name<br>to the Barge.</h2>
+    <p class="pledge-subtitle">Every signature becomes part of our formal submission to the DDA. No donation. No commitment beyond your name.</p>
+  </div>
+
+  <div class="pledge-counter reveal">
+    <span class="counter-num" id="counter">847</span>
+    <div class="counter-label">signatures collected</div>
+  </div>
+
+  <form class="pledge-form reveal" id="pledgeForm">
+    <input type="text" placeholder="First Name" required id="firstName">
+    <input type="text" placeholder="Last Name" required id="lastName">
+    <input type="email" placeholder="Email Address" required id="email" style="grid-column:1/-1;">
+    <input type="text" placeholder="Neighborhood (optional)" id="neighborhood" style="grid-column:1/-1;">
+    <button type="submit" class="pledge-submit">Add My Name →</button>
+  </form>
+
+  <div class="pledge-success" id="pledgeSuccess">
+    <p>Your name has been added to the barge.</p>
+    <span class="label" style="color:var(--ink-soft)">Share this page to build momentum.</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Bay Front on The Water</div>
+    <div class="footer-tagline">A Public Proposal for Biscayne Bay</div>
+    <div class="footer-hours">
+      <strong>Proposed Hours</strong><br>
+      Open Daily 7:00 AM → 11:00 PM
+    </div>
+  </div>
+  <ul class="footer-nav">
+    <li><a href="#vision">Vision →</a></li>
+    <li><a href="#features">The Barge →</a></li>
+    <li><a href="#pledge">Pledge →</a></li>
+  </ul>
+  <div class="footer-right">
+    <p>Submitted to the Miami DDA<br>For public review, 2025</p>
+    <div class="footer-contact">
+      <a href="#">Governance →</a><br>
+      <a href="#">FAQ →</a><br>
+      <a href="#">Rules &amp; Regulations →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      const siblings = Array.from(entry.target.parentElement.querySelectorAll('.reveal'));
+      const idx = siblings.indexOf(entry.target);
+      setTimeout(() => entry.target.classList.add('visible'), idx * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// ── PLEDGE COUNTER ──
+const counterEl = document.getElementById('counter');
+let count = 847;
+function animateCount(target, duration) {
+  const start = count - 1, range = target - start, startTime = performance.now();
+  function update(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    counterEl.textContent = Math.round(start + range * (1 - Math.pow(1 - progress, 3))).toLocaleString();
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+// ── PLEDGE FORM ──
+document.getElementById('pledgeForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  count++;
+  animateCount(count, 800);
+  this.style.display = 'none';
+  document.getElementById('pledgeSuccess').style.display = 'block';
+});
+
+// ── NAV SCROLL ──
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.style.boxShadow = window.scrollY > 40 ? '0 1px 16px rgba(0,0,0,0.3)' : 'none';
+});
+</script>
+</body>
+</html>
